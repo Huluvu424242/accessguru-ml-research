@@ -16,12 +16,12 @@ jobs:
       - run: uv sync --locked --no-default-groups --group docs
       - run: uv run --locked --no-default-groups --group docs mkdocs build --strict
       - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        if: &id_deployment ${{ github.ref != 'refs/heads/master' || github.event_name != 'pull_request'}}
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
   deploy:
-    if: github.ref != 'refs/heads/master' || github.event_name != 'pull_request'
+    if: *id_deployment
     needs: build
     runs-on: ubuntu-latest
     permissions:
