@@ -26,7 +26,7 @@ keywords:
 references:
 
   # Original dataset
-  - type: dataset
+  - type: data
     title: "AccessGuru"
     authors:
       - family-names: "Fathallah"
