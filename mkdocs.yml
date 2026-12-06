@@ -7,6 +7,8 @@ strict: true
 theme:
   name: material
   language: de
+  features:
+    - content.code.copy
 nav:
   - Start: index.md
   - Projekt:
@@ -22,15 +24,13 @@ nav:
       - Grenzen: limitations.md
   - Lehrposter: lehrposter.md
 
-plugins:
-  - search
-  - bibtex:
-      bib_file: references.bib
-      bib_by_default: true
-
 markdown_extensions:
   - admonition
   - tables
-  - footnotes
   - toc:
       permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      pygments_lang_class: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
