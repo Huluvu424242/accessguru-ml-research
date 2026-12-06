@@ -31,4 +31,3 @@ build/
 /reports/experiments/**
 !/reports/experiments/.gitkeep
 
-/.idea
