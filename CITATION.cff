@@ -1,8 +1,72 @@
 cff-version: 1.2.0
-message: "Please cite this project if you use it."
+message: >
+  If you use this project, please cite it using the metadata
+  from this file. If you use the AccessGuru dataset or build
+  upon the original research, please also cite the corresponding
+  works listed in the references section.
+
 title: "AccessGuru ML Research"
+type: software
+
 authors:
   - name: "Huluvu424242"
+    website: "https://github.com/Huluvu424242"
+
 version: "0.1.0"
 license: MIT
 repository-code: "https://github.com/Huluvu424242/accessguru-ml-research"
+
+keywords:
+  - Machine Learning
+  - Web Accessibility
+  - WCAG
+  - AccessGuru
+  - Accessibility Research
+
+references:
+
+  # Original dataset
+  - type: dataset
+    title: "AccessGuru"
+    authors:
+      - family-names: "Fathallah"
+        given-names: "Nadeen"
+        orcid: "https://orcid.org/0000-0001-7921-034X"
+      - family-names: "Hernández"
+        given-names: "Daniel"
+        orcid: "https://orcid.org/0000-0002-7896-0875"
+      - family-names: "Staab"
+        given-names: "Steffen"
+        orcid: "https://orcid.org/0000-0002-0780-4154"
+    year: 2025
+    publisher:
+      name: "DaRUS"
+    doi: "10.18419/DARUS-5177"
+    url: "https://doi.org/10.18419/DARUS-5177"
+
+  # Original research paper
+  - type: conference-paper
+    title: "AccessGuru: Leveraging LLMs to Detect and Correct Web Accessibility Violations in HTML Code"
+    authors:
+      - family-names: "Fathallah"
+        given-names: "Nadeen"
+        orcid: "https://orcid.org/0000-0001-7921-034X"
+      - family-names: "Hernández"
+        given-names: "Daniel"
+        orcid: "https://orcid.org/0000-0002-7896-0875"
+      - family-names: "Staab"
+        given-names: "Steffen"
+        orcid: "https://orcid.org/0000-0002-0780-4154"
+    year: 2025
+    collection-title: "Proceedings of the 27th International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS '25)"
+    publisher:
+      name: "ACM"
+    conference:
+      name: "ASSETS '25"
+      city: "Denver"
+      region: "CO"
+      country: "US"
+      date-start: "2025-10-26"
+      date-end: "2025-10-29"
+    doi: "10.1145/3663547.3746360"
+    url: "https://doi.org/10.1145/3663547.3746360"
