@@ -1,0 +1,8 @@
+# Proposed starting settings, not validated or optimized.
+[training]
+seed = 42
+primary_metric = "f1_macro"
+[decision_tree]
+[random_forest]
+n_estimators = 100
+n_jobs = 1

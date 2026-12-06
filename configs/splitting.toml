@@ -1,0 +1,6 @@
+# Proposed settings, not yet used by a pipeline.
+[split]
+seed = 42
+test_fraction = 0.3333333333333333
+# Actual field name must be established after import.
+group_key = "source_website"

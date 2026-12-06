@@ -1,0 +1,5 @@
+# Proposed settings; mapping to real source schema remains open.
+[scope]
+category = "semantic"
+input = "html"
+augmentation = "training_only"
