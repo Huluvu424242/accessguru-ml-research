@@ -40,7 +40,7 @@ notebooks = [
 requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.12,<5" },
     { name = "joblib", specifier = ">=1.4,<2" },
-    { name = "matplotlib", specifier = ">=3.9,<4" },
+    { name = "matplotlib", specifier = ">=3.11.2,<4" },
     { name = "numpy", specifier = ">=1.26,<3" },
     { name = "pandas", specifier = ">=2.2,<4" },
     { name = "pyarrow", specifier = ">=17,<30" },
