@@ -1,0 +1,28 @@
+site_name: AccessGuru ML Research
+site_description: Klassisches maschinelles Lernen für semantische Barrierefreiheit
+site_url: https://huluvu424242.github.io/accessguru-ml-research/
+repo_url: https://github.com/Huluvu424242/accessguru-ml-research
+repo_name: Huluvu424242/accessguru-ml-research
+strict: true
+theme:
+  name: material
+  language: de
+nav:
+  - Start: index.md
+  - Projekt:
+      - Projektaufgabe: projektaufgabe.md
+      - Abgrenzung: scope.md
+      - Forschungsfragen: research-questions.md
+  - Untersuchung:
+      - Datensätze: datasets.md
+      - Methodik: methodology.md
+      - Merkmale: features.md
+      - Experimente: experiments.md
+      - Ergebnisse: results.md
+      - Grenzen: limitations.md
+  - Lehrposter: lehrposter.md
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
