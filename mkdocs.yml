@@ -21,8 +21,16 @@ nav:
       - Ergebnisse: results.md
       - Grenzen: limitations.md
   - Lehrposter: lehrposter.md
+
+plugins:
+  - search
+  - bibtex:
+      bib_file: references.bib
+      bib_by_default: true
+
 markdown_extensions:
   - admonition
   - tables
+  - footnotes
   - toc:
       permalink: true
