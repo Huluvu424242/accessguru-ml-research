@@ -12,7 +12,7 @@ Die Untersuchung erfolgt lokal, ohne LLMs, Embeddings oder externe KI-Dienste (A
 
 ℹ️ **Rechtliche Aspekte**: Das als Basis verwendete Datenset wurde unter 
 [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) lizensiert 
-und stammt ursprünglich von der Uni Stuttgart. Ich nutze die im github Projekt AccessGuruLLM veröffentlichte Version.  
+und stammt ursprünglich von der Uni Stuttgart. Ich nutze die im github Projekt [AccessGuruLLM](https://github.com/NadeenAhmad/AccessGuruLLM) veröffentlichte Version.  
 Die Projekteigner wünschen wie folgt zitiert zu werden:
 
   ```bibtex
