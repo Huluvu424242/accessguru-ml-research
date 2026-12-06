@@ -22,7 +22,11 @@ dependencies = [
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1", "nbformat>=5.10,<6"]
 notebooks = ["jupyterlab>=4.3,<5", "ipykernel>=6.29,<8", "seaborn>=0.13,<1"]
-docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5,<10"]
+docs = [
+    "mkdocs>=1.6,<2",
+    "mkdocs-bibtex>=4.4,<5",
+    "mkdocs-material>=9.5,<10",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/accessguru_ml"]
