@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "accessguru-ml-research"
+version = "0.1.0"
+description = "Classical machine learning research for HTML accessibility"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+dependencies = [
+    "beautifulsoup4>=4.12,<5",
+    "numpy>=1.26,<3",
+    "pandas>=2.2,<4",
+    "scikit-learn>=1.5,<2",
+    "matplotlib>=3.9,<4",
+    "pyarrow>=17,<30",
+    "joblib>=1.4,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1", "nbformat>=5.10,<6"]
+notebooks = ["jupyterlab>=4.3,<5", "ipykernel>=6.29,<8", "seaborn>=0.13,<1"]
+docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5,<10"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/accessguru_ml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
