@@ -21,6 +21,7 @@ Bei fachlicher Arbeit zusätzlich README.md, docs/scope.md, docs/methodology.md,
 - KI-generierte Infrastruktur, generische Python-Bibliotheken, Tests und Harness sind erlaubt und transparent zu kennzeichnen. Sie dürfen die individuelle wissenschaftliche Untersuchung nicht vorwegnehmen.
 - Ausschließlich klassische ML-Verfahren, insbesondere Decision Tree und Random Forest auf CPU. Keine LLMs, Embeddings, neuronalen Netze, Vektordatenbanken, KI-APIs oder GPU-Verarbeitung in der Forschungs-Pipeline. KI als Entwicklungsassistenz außerhalb der Pipeline ist davon getrennt.
 - Rohdaten bleiben unverändert; Zwischenergebnisse sind nachvollziehbar und persistent; keine Datenleckage zwischen Trainings- und Testdaten.
+- Qualität der Python-Unit-Tests verbindlich mit Mutmut absichern. Der Mutation Score Threshold steigt ausschließlich auf tatsächlich gemessene, vom Projektowner per PR akzeptierte Werte; Details in Regel 04.
 - GitHub-Connector bevorzugen; keine direkten Änderungen an master oder release/*; kein Merge ohne gesonderten ausdrücklichen Auftrag.
 
 Die Grenze der Eigenleistung darf nicht durch eine Story, einen Skill, eine allgemeine Implementierungsfreigabe oder eine technische Umgehung aufgeweicht werden. Bei Konflikten haben Sicherheit und Schutz der Eigenleistung Vorrang. Unklare Aufgaben an der betroffenen Stelle stoppen und dem Maintainer melden. Pflichtlektüre eines Skills ist keine Installation oder Ausführungsfreigabe.
