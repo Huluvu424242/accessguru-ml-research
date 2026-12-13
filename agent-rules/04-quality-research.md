@@ -1,0 +1,10 @@
+# Qualität, Reproduzierbarkeit und Dokumentation
+
+- Neue fachliche Python-Logik mit deterministischen Unit-Tests für Normal-, Grenz- und Fehlerfälle absichern; jeder Bug erhält einen Regressionstest. Keine Netzabhängigkeit in Unit-Tests. Synthetische technische Fixtures bevorzugen, keine ungeprüften Originaldaten.
+- Prüfe bei Python-Änderungen mindestens uv sync --locked --group dev, uv run --locked ruff check . und uv run --locked pytest. Bei Dokumentationsänderungen zusätzlich uv sync --locked --no-default-groups --group docs und uv run --locked --no-default-groups --group docs mkdocs build --strict (bei späterer genehmigter Migration tatsächliche Projektkonfiguration verwenden).
+- Prüfungen dürfen keine Notebooks ausführen, ändern oder automatisch formatieren. Bei neuem oder verändertem Prüfwerkzeug diese Eigenschaft vorab prüfen. Fehlende Werkzeuge, gesperrte Prüfungen und tatsächliche Ergebnisse melden.
+- Testabdeckung für fachliche Module langfristig mindestens 90 % anstreben; Mutationstests für kritische Parser und Transformationen prüfen, aber kein neues Tool ohne Freigabe und keine erfundenen Messwerte. Schwellen erst auf Basis gemessener Werte festlegen.
+- Reproduzierbarkeit: Lockfile, Python-Version, Konfigurationen, Split-IDs, Feature-Schema, deterministische Seeds und Versionsbezug dokumentieren. Keine Ergebnisse aus Testdaten zur Optimierung.
+- Technische API-Dokumentation und Architekturentscheidungen pflegen. Forschungsergebnisse, Interpretation und wissenschaftliche Texte bleiben menschliche Eigenleistung. Diagramme und Kennzahlen nicht erfinden.
+- Lizenzverträglichkeit neuer Abhängigkeiten prüfen, DATA_LICENSE.md, THIRD_PARTY_NOTICES.md und CITATION.cff beachten. MIT des Codes erstreckt sich nicht auf Fremddaten. Keine ungeprüften Datensätze oder fremden Vorlagen veröffentlichen.
+- Abschlussstatus: „Implementiert, technische Prüfung ausstehend“ bei fehlenden oder nicht erfolgreichen Pflichtchecks; „Geprüft und mergebereit“ nur bei nachweislich erfolgreichen erforderlichen Prüfungen auf dem relevanten Stand und transparenten Restpunkten. Menschlicher Review-Haltepunkt bleibt bestehen.
