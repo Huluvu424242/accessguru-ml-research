@@ -28,3 +28,14 @@ Neu entstehende APIs werden jeweils in dieser technischen Referenz ergänzt. Die
 `accessguru_ml.preprocessing.persistence.write_table(frame, root=..., stage=..., name=..., id_columns=..., source_version=..., source_checksums=..., parameters=..., seed=...)` speichert ein DataFrame ohne impliziten Index als Parquet samt JSON-Metadaten. Zugelassen sind ausschließlich die in `data/README.md` vorgesehenen Zwischen-, Split-, Synthetic- und Processed-Stufen; Rohdatenpfade sind ausgeschlossen. Bereits vorhandene Artefakte werden nicht überschrieben; bei einem unvollständigen Schreibvorgang werden nur neu angelegte Dateien zurückgerollt. Metadaten enthalten Spalten und Typen, ID-Feldnamen, Zeilenzahl, Quelle, Eingabeprüfsummen, Parameter, Seed und SHA-256 der Parquet-Datei. Der Aufrufer übergibt die tatsächliche Provenienz.
 
 `read_table(root=..., stage=..., name=...)` lädt Frame und Metadaten erst nach Prüfung der Prüfsumme und Schema-Konsistenz. Der Mensch entscheidet über Speicherung und Weitergabe.
+
+## Parametrisierbare Transformationen
+
+`accessguru_ml.preprocessing.transforms` enthält vier separat aufrufbare Funktionen für Records:
+
+- `filter_records(records, predicate)` erhält die Reihenfolge; die übergebene Funktion entscheidet über die Auswahl und erhält eine Kopie.
+- `fill_missing(records, replacements, protected=...)` ersetzt ausschließlich fehlende oder `None`-Werte; explizite leere Strings, 0 und False bleiben erhalten.
+- `normalize_text(records, fields, form=..., protected=...)` normalisiert ausgewählte Strings in NFC, NFD, NFKC oder NFKD. Nichtstringwerte werden abgelehnt, fehlende Werte bleiben erhalten.
+- `mark_duplicates(records, fields, marker=...)` kennzeichnet nur spätere exakte Übereinstimmungen auf ausgewählten hashbaren Feldern. Kein Löschen, keine Änderung von IDs oder Herkunft; fehlende Schlüsselfelder lösen `KeyError` aus.
+
+Alle Funktionen erzeugen neue Record-Kopien. ID-/Herkunftsfelder sind bei Transformationen als `protected` anzugeben; die konkrete Auswahl bleibt beim Menschen. Die Duplikatmarkierung allein ist noch kein gruppierter Split.
