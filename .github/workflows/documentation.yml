@@ -34,17 +34,17 @@ jobs:
         run: uv sync --locked --no-default-groups --group docs --python 3.12
 
       - name: Build documentation
-        run: uv run --locked --no-default-groups --group docs --python 3.12 zensical build --clean
+        run: uv run --locked --no-default-groups --group docs --python 3.12 zensical build --clean --strict
 
       - name: Verify generated documentation
         run: test -s site/index.html
 
       - name: Configure GitHub Pages
-        if: &is_deployment ${{ (github.ref == 'refs/heads/master' && github.event_name == 'push') || github.event_name == 'workflow_dispatch' }}
+        if: &is_deployment ${{ github.ref == 'refs/heads/master' && github.event_name != 'pull_request' }}
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
-        if: &id_deployment ${{ github.ref == 'refs/heads/master' && github.event_name != 'pull_request'}}
+        if: *is_deployment
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
