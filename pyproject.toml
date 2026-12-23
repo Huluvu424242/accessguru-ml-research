@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8,<10", "ruff>=0.9,<1", "nbformat>=5.10,<6"]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1", "nbformat>=5.10,<6", "pytest-cov>=6,<8"]
 notebooks = ["jupyterlab>=4.3,<5", "ipykernel>=6.29,<8", "seaborn>=0.13,<1"]
 docs = [
     "zensical>=0.1.5",
@@ -30,11 +30,23 @@ docs = [
 packages = ["src/accessguru_ml"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests/unit", "tests/integration"]
+addopts = "--strict-markers --strict-config"
+markers = ["integration: technical integration tests with synthetic data"]
+norecursedirs = ["notebooks", ".venv", "site", "data"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+extend-exclude = ["*.ipynb", "notebooks"]
+force-exclude = true
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
+
+[tool.coverage.run]
+source = ["accessguru_ml"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true

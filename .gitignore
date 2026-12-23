@@ -31,3 +31,7 @@ build/
 /reports/experiments/**
 !/reports/experiments/.gitkeep
 
+
+.coverage
+.coverage.*
+htmlcov/
