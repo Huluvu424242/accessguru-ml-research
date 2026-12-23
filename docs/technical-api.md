@@ -55,3 +55,7 @@ Alle Funktionen erzeugen neue Record-Kopien. ID-/Herkunftsfelder sind bei Transf
 ## Strukturmerkmale
 
 `accessguru_ml.features.structural` erweitert die bestehende Zähler-API um `tag_tokens(fragment)` (öffnende und schließende Tokens in Parserbaum-Reihenfolge; Void-Elemente ohne schließenden Token), `tag_counts(fragment)` (Tag-Häufigkeiten), `element_structure(fragment)` (Elementindex, Pfad mit Vorfahren-Indizes, Wurzeltiefe 0, direkte Elementkinderzahl) und `parent_child_counts(fragment)` (Häufigkeiten direkter Tag-Paare). Text und Kommentare sind keine Elemente. Der Pfad ist ein Indexpfad innerhalb des Fragments, kein Browser-Selektor. Keine Entscheidung über Barrierefreiheit oder tatsächliche Featureauswahl.
+
+## Attributmerkmale
+
+`accessguru_ml.features.attributes` stellt `element_attributes(fragment)` (neue Attribut-Mappings je Elementindex), `attribute_presence(fragment, name)` (Bool je Element), `attribute_values(fragment, name)` (nur tatsächlich vorhandene Werte), `attribute_counts(fragment)` und `attribute_value_counts(fragment, name)` (Häufigkeiten) bereit. `aria_attributes(fragment)` selektiert generisch Parserattribute mit Präfix `aria-`. Fehlend, leer, mehrwertig und konkrete Attributwerte bleiben unterscheidbar. Keine Accessible-Name-Berechnung und keine WCAG-Entscheidung.
