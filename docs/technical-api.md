@@ -22,3 +22,9 @@ Neu entstehende APIs werden jeweils in dieser technischen Referenz ergänzt. Die
 `accessguru_ml.ingestion.records.read_jsonl(path)` liest lokale UTF-8-JSONL-Objekte, überspringt Leerzeilen und meldet ungültige Zeilen per `ValueError`. `read_csv(path, delimiter=...)` liest eine UTF-8-Tabelle als Text, ohne IDs numerisch umzudeuten; fehlende oder doppelte Spalten und unpassende Zeilenlängen werden abgelehnt.
 
 `validate_records(records, schema=..., field_mapping=..., id_field=..., origin_field=...)` erwartet eine explizite Zuordnung kanonischer Felder auf Quellfelder und exakte Python-Typen. Die ID- und Herkunftsfelder sind verschiedene, nicht leere Strings; IDs müssen eindeutig sein. Das Ergebnis sind neue Mappings in Eingabereihenfolge. Unbekannte Quellfelder werden nicht übernommen; die Originale werden nicht verändert. Fehler enthalten die Zeilennummer. Die konkrete Zuordnung und Datenauswahl legt der Mensch fest.
+
+## Persistenz für Zwischenstände
+
+`accessguru_ml.preprocessing.persistence.write_table(frame, root=..., stage=..., name=..., id_columns=..., source_version=..., source_checksums=..., parameters=..., seed=...)` speichert ein DataFrame ohne impliziten Index als Parquet samt JSON-Metadaten. Zugelassen sind ausschließlich die in `data/README.md` vorgesehenen Zwischen-, Split-, Synthetic- und Processed-Stufen; Rohdatenpfade sind ausgeschlossen. Bereits vorhandene Artefakte werden nicht überschrieben; bei einem unvollständigen Schreibvorgang werden nur neu angelegte Dateien zurückgerollt. Metadaten enthalten Spalten und Typen, ID-Feldnamen, Zeilenzahl, Quelle, Eingabeprüfsummen, Parameter, Seed und SHA-256 der Parquet-Datei. Der Aufrufer übergibt die tatsächliche Provenienz.
+
+`read_table(root=..., stage=..., name=...)` lädt Frame und Metadaten erst nach Prüfung der Prüfsumme und Schema-Konsistenz. Der Mensch entscheidet über Speicherung und Weitergabe.
