@@ -39,3 +39,7 @@ Neu entstehende APIs werden jeweils in dieser technischen Referenz ergänzt. Die
 - `mark_duplicates(records, fields, marker=...)` kennzeichnet nur spätere exakte Übereinstimmungen auf ausgewählten hashbaren Feldern. Kein Löschen, keine Änderung von IDs oder Herkunft; fehlende Schlüsselfelder lösen `KeyError` aus.
 
 Alle Funktionen erzeugen neue Record-Kopien. ID-/Herkunftsfelder sind bei Transformationen als `protected` anzugeben; die konkrete Auswahl bleibt beim Menschen. Die Duplikatmarkierung allein ist noch kein gruppierter Split.
+
+## Gruppenbasierte Partitionierung
+
+`accessguru_ml.splitting.groups.grouped_split(records, id_field=..., group_field=..., origin_field=..., duplicate_field=..., test_fraction=..., seed=...)` erzeugt eine deterministische Liste von ID-/Partition-Zuordnungen (`train`/`test`) in Eingabereihenfolge. Die Größenangabe bezieht sich auf Gruppen; Zeilenanzahl und Klassenabdeckung sind nicht garantiert. Gruppen, Herkunft und gegebenenfalls gemeinsame Duplikat-IDs dürfen zwischen Partitionen nicht überlappen. Ungültige IDs, zu wenige Gruppen oder eine unvereinbare Gruppenzuordnung werden abgelehnt. `duplicate_field=None` bedeutet, dass keine zusätzliche Duplikat-ID-Spalte geliefert wird; eine boolesche Duplikatmarkierung ist kein gültiger gemeinsamer Herkunftsschlüssel. Der Aufrufer ist für die korrekte Zusammenführung verwandter Quellen in Gruppen verantwortlich. Keine tatsächliche Partitionierung oder Parameterwahl für die Forschung.
