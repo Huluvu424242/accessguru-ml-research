@@ -9,11 +9,13 @@ Voraussetzungen: Git, Python 3.12 und [uv](https://docs.astral.sh/uv/). Das eing
 ```sh
 uv python install 3.12
 uv sync --locked --all-groups
-uv run pytest
-uv run ruff check .
+uv run --locked pytest
+uv run --locked ruff check .
 uv run --group notebooks jupyter lab
 uv run --locked --no-default-groups --group docs zensical serve
 ```
+
+Für die technische Qualitätsprüfung ohne Notebook-Ausführung: `uv sync --locked --group dev`, `uv run --locked ruff check .`, `uv run --locked pytest --cov=accessguru_ml --cov-report=term-missing`. Die Tests unter `tests/unit` und `tests/integration` verwenden synthetische Fixtures. Coverage misst Zeilen und Verzweigungen; ein Mindestwert wird hier noch nicht erzwungen. Ruff schließt Notebook-Dateien ausdrücklich aus.
 
 Die Dokumentation wird mit Zensical gebaut; `mkdocs.yml` bleibt als kompatible Konfigurationsdatei erhalten. Der lokale strikte Build erfolgt mit:
 
