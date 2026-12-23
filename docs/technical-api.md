@@ -67,3 +67,7 @@ Alle Funktionen erzeugen neue Record-Kopien. ID-/Herkunftsfelder sind bei Transf
 ## Numerische Textbeziehungen
 
 `accessguru_ml.features.relations.text_relations(left, right)` vergleicht zwei übergebene Strings anhand exakter Gleichheit, gerichteter Teilstringbeziehungen, Jaccard und gerichteter Überdeckung verschiedener Unicode-Worttokens. Jaccard = gemeinsame Token / Vereinigungsmenge; Überdeckung = gemeinsame Token / jeweilige Tokenmenge. Leere Nenner ergeben 0, leere Teilstrings gelten nicht als enthalten, fehlende Nichtstringwerte werden abgelehnt. Keine implizite Normalisierung, keine fachliche Verletzungsentscheidung.
+
+## Lokale ID-Referenzen
+
+`accessguru_ml.features.references.resolve_idrefs(fragment, attributes)` löst explizit gewählte Attribute (etwa ARIA-IDREFs oder `for`) als geordnete Leerzeichen-getrennte IDs lokal auf. Jeder `Reference`-Wert enthält Quellindex, Attribut, Token, geordnete Zielindizes, deren DOM-Texte und Status `unique`, `ambiguous` oder `unresolved`. Doppelte IDs bleiben als mehrere Ziele erhalten; fehlende Ziele bedeuten lediglich unbekannten Fragmentkontext, keine festgestellte Verletzung. Keine Netzabfragen, kein Accessible-Name-Verfahren.
