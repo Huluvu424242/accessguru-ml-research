@@ -4,16 +4,22 @@ Wissenschaftliche Projektarbeit zum klassischen maschinellen Lernen für semanti
 
 ## Einstieg
 
-Voraussetzungen: Git, Python 3.12 und [uv](https://docs.astral.sh/uv/). Das Lockfile ist im Gerüst noch nicht enthalten; `uv lock` erzeugt es beim ersten Setup mit Internetzugang. Vor dem ersten Push muss `uv.lock` eingecheckt sein.
+Voraussetzungen: Git, Python 3.12 und [uv](https://docs.astral.sh/uv/). Das eingecheckte `uv.lock` ermöglicht reproduzierbare Installationen. Änderungen an Abhängigkeiten erfordern eine bewusste Aktualisierung des Lockfiles.
 
 ```sh
 uv python install 3.12
-uv lock
-uv sync --all-groups
+uv sync --locked --all-groups
 uv run pytest
 uv run ruff check .
 uv run --group notebooks jupyter lab
-uv run --group docs mkdocs serve
+uv run --locked --no-default-groups --group docs zensical serve
+```
+
+Die Dokumentation wird mit Zensical gebaut; `mkdocs.yml` bleibt als kompatible Konfigurationsdatei erhalten. Der lokale strikte Build erfolgt mit:
+
+```sh
+uv sync --locked --no-default-groups --group docs --python 3.12
+uv run --locked --no-default-groups --group docs --python 3.12 zensical build --clean --strict
 ```
 
 In Jupyter den Kernel der Projektumgebung auswählen. Falls nötig: `uv run --group notebooks python -m ipykernel install --user --name accessguru-ml --display-name "AccessGuru ML"`.
@@ -39,7 +45,7 @@ git push -u origin master
 ```
 
 3. In GitHub unter Settings → Pages → Build and deployment → Source **GitHub Actions** wählen.
-4. Workflow `Documentation` bei Bedarf manuell starten. CI und Dokumentationsprüfung laufen bei Pull Requests; die Veröffentlichung erfolgt auf `master`.
+4. Workflow `Documentation` bei Bedarf manuell starten. CI und Dokumentationsprüfung laufen bei Pull Requests. Nur auf `master` werden bei Push oder manuellem Start Pages-Artefakte hochgeladen und veröffentlicht; auf Feature-Branches erfolgt beim manuellen Start ausschließlich der Build.
 
 Die erwartete Adresse lautet https://huluvu424242.github.io/accessguru-ml-research/ (bei entsprechendem Repository und aktivierten Pages).
 
@@ -52,4 +58,4 @@ Die erwartete Adresse lautet https://huluvu424242.github.io/accessguru-ml-resear
 
 ## Lizenz
 
-Eigener Code und eigene Dokumentation: MIT. Fremddaten sind davon ausgenommen (siehe [DATA_LICENSE.md](DATA_LICENSE.md)).
+Eigener Code und eigene Dokumentation: MIT. Fremddaten sind davon ausgenommen (siehe [DATA_LICENSE.md](DATA_LICENSE.md) und [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
