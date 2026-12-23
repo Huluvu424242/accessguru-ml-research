@@ -59,3 +59,7 @@ Alle Funktionen erzeugen neue Record-Kopien. ID-/Herkunftsfelder sind bei Transf
 ## Attributmerkmale
 
 `accessguru_ml.features.attributes` stellt `element_attributes(fragment)` (neue Attribut-Mappings je Elementindex), `attribute_presence(fragment, name)` (Bool je Element), `attribute_values(fragment, name)` (nur tatsächlich vorhandene Werte), `attribute_counts(fragment)` und `attribute_value_counts(fragment, name)` (Häufigkeiten) bereit. `aria_attributes(fragment)` selektiert generisch Parserattribute mit Präfix `aria-`. Fehlend, leer, mehrwertig und konkrete Attributwerte bleiben unterscheidbar. Keine Accessible-Name-Berechnung und keine WCAG-Entscheidung.
+
+## Textinhalte und Textstatistiken
+
+`accessguru_ml.features.text.element_texts(fragment)` sammelt DOM-Text je Element einschließlich Nachfahren in Parserreihenfolge, ohne Kommentare. Script-/Style- und unsichtbare Inhalte sind nicht automatisch ausgeschlossen; es handelt sich nicht um gerenderten sichtbaren Text. `attribute_texts(fragment, names)` liefert explizit gewählte vorhandene Attributtexte getrennt; Parser-Tupel werden mit Leerzeichen verbunden, `None` ausgelassen, leere Strings erhalten. `normalize(text, form=..., casefold=...)` normalisiert Unicode explizit und optional die Groß-/Kleinschreibung. `tokenize(text)` liefert Unicode-Wortläufe (`\w+`); `text_statistics(text)` zählt Codepunkte, Token und exakte Häufigkeiten ohne implizite Normalisierung. Keine konkrete Auswahl für die Untersuchung.
