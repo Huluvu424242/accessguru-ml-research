@@ -11,9 +11,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: astral-sh/setup-uv@v6
       - run: uv python install 3.12
       - name: Install dependencies
         run: uv sync --locked --group dev
       - run: uv run --locked ruff check .
       - run: uv run --locked pytest --cov=accessguru_ml --cov-report=term-missing
+      - name: Mutation score gate
+        run: |
+          git rev-parse --verify origin/master^{commit}
+          accepted=1
+          if git cat-file -e origin/master:configs/mutation-threshold.txt; then
+            accepted=$(git show origin/master:configs/mutation-threshold.txt)
+          fi
+          echo "Checked commit: $(git rev-parse HEAD)"
+          uv run --locked python scripts/mutation_gate.py --accepted "$accepted"
