@@ -63,3 +63,7 @@ Alle Funktionen erzeugen neue Record-Kopien. ID-/Herkunftsfelder sind bei Transf
 ## Textinhalte und Textstatistiken
 
 `accessguru_ml.features.text.element_texts(fragment)` sammelt DOM-Text je Element einschließlich Nachfahren in Parserreihenfolge, ohne Kommentare. Script-/Style- und unsichtbare Inhalte sind nicht automatisch ausgeschlossen; es handelt sich nicht um gerenderten sichtbaren Text. `attribute_texts(fragment, names)` liefert explizit gewählte vorhandene Attributtexte getrennt; Parser-Tupel werden mit Leerzeichen verbunden, `None` ausgelassen, leere Strings erhalten. `normalize(text, form=..., casefold=...)` normalisiert Unicode explizit und optional die Groß-/Kleinschreibung. `tokenize(text)` liefert Unicode-Wortläufe (`\w+`); `text_statistics(text)` zählt Codepunkte, Token und exakte Häufigkeiten ohne implizite Normalisierung. Keine konkrete Auswahl für die Untersuchung.
+
+## Numerische Textbeziehungen
+
+`accessguru_ml.features.relations.text_relations(left, right)` vergleicht zwei übergebene Strings anhand exakter Gleichheit, gerichteter Teilstringbeziehungen, Jaccard und gerichteter Überdeckung verschiedener Unicode-Worttokens. Jaccard = gemeinsame Token / Vereinigungsmenge; Überdeckung = gemeinsame Token / jeweilige Tokenmenge. Leere Nenner ergeben 0, leere Teilstrings gelten nicht als enthalten, fehlende Nichtstringwerte werden abgelehnt. Keine implizite Normalisierung, keine fachliche Verletzungsentscheidung.
