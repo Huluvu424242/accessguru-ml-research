@@ -71,3 +71,7 @@ Alle Funktionen erzeugen neue Record-Kopien. ID-/Herkunftsfelder sind bei Transf
 ## Lokale ID-Referenzen
 
 `accessguru_ml.features.references.resolve_idrefs(fragment, attributes)` löst explizit gewählte Attribute (etwa ARIA-IDREFs oder `for`) als geordnete Leerzeichen-getrennte IDs lokal auf. Jeder `Reference`-Wert enthält Quellindex, Attribut, Token, geordnete Zielindizes, deren DOM-Texte und Status `unique`, `ambiguous` oder `unresolved`. Doppelte IDs bleiben als mehrere Ziele erhalten; fehlende Ziele bedeuten lediglich unbekannten Fragmentkontext, keine festgestellte Verletzung. Keine Netzabfragen, kein Accessible-Name-Verfahren.
+
+## Modularer FeatureExtractor
+
+`accessguru_ml.features.extractor.FeatureExtractor(groups)` kombiniert ausschließlich explizit übergebene `FeatureGroup`-Objekte. Eine Gruppe deklariert ihren Namen, ihr `schema` (`FeatureSpec` mit exaktem Typ `str`, `int`, `float` oder `bool` und `nullable`) und einen auf `Fragment` operierenden Callback, der `GroupResult(features, intermediate)` liefert. Benannte skalare Features werden als `gruppenname.merkmal` qualifiziert; doppelte Gruppennamen, mehrdeutige Feldnamen, fehlende/zusätzliche Merkmale und unpassende Typen werden abgelehnt. `FeatureResult` enthält stabile Feature-Namen und Schema sowie getrennte strukturierte Zwischenwerte je Gruppe. Nur HTML-DOM-Eingaben, keine Label-/Herkunftsmetadaten. Die Auswahl der Gruppen und der konkreten Merkmale ist menschliche Eigenleistung.
