@@ -23,6 +23,7 @@ nav:
       - Ergebnisse: results.md
       - Grenzen: limitations.md
   - Technische APIs: technical-api.md
+  - Praxisleitfaden Datenaufbereitung und Feature Engineering: feature-engineering-guide.md
   - Lehrposter: lehrposter.md
 
 markdown_extensions:
