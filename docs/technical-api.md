@@ -2,6 +2,8 @@
 
 Diese Referenz beschreibt ausschließlich generische, KI-unterstützt implementierte Bibliotheksfunktionen. Sie enthält keine Forschungsparameter, Versuchsplanung oder Ergebnisse. Die APIs sind über das installierte `accessguru_ml`-Paket importierbar.
 
+Der [Praxisleitfaden zur Datenaufbereitung und zum Feature Engineering](feature-engineering-guide.md) ergänzt diese Referenz um synthetische Anwendungsbeispiele.
+
 ## Vorhandene Schnittstellen
 
 | Import | Eingabe | Ausgabe / Fehler |
