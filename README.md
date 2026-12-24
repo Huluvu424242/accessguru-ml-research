@@ -17,6 +17,8 @@ uv run --locked --no-default-groups --group docs zensical serve
 
 Für die technische Qualitätsprüfung ohne Notebook-Ausführung: `uv sync --locked --group dev`, `uv run --locked ruff check .`, `uv run --locked pytest --cov=accessguru_ml --cov-report=term-missing`. Die Tests unter `tests/unit` und `tests/integration` verwenden synthetische Fixtures. Coverage misst Zeilen und Verzweigungen; ein Mindestwert wird hier noch nicht erzwungen. Ruff schließt Notebook-Dateien ausdrücklich aus.
 
+Mutationstests (Mutmut 3, CPU) prüfen ausschließlich `src/accessguru_ml` mit `tests/unit` in einem frischen temporären Verzeichnis ohne Notebooks. Lokal: `uv run --locked python scripts/mutation_gate.py --accepted <gültiger Wert auf master>` (bei erstmaliger Einführung 1). Der versionierte Vorschlag liegt in `configs/mutation-threshold.txt` (Prozent, zwei Dezimalstellen, abgerundet). Ausschließlich getötete Mutanten zählen positiv; überlebende, nicht abgedeckte und Timeouts zählen im Nenner mit. Leere, unvollständige, übersprungene oder technische Fehlerläufe werden abgelehnt. Jede Erhöhung ist ein Owner-Review-Vorschlag, kein automatischer Merge. CI vergleicht den Vorschlag mit dem aktuellen Wert auf `master` und der tatsächlichen Messung.
+
 Die Dokumentation wird mit Zensical gebaut; `mkdocs.yml` bleibt als kompatible Konfigurationsdatei erhalten. Der lokale strikte Build erfolgt mit:
 
 ```sh
