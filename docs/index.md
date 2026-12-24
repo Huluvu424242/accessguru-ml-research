@@ -2,9 +2,9 @@
 
 **Status: Projektentwurf – noch keine empirischen Ergebnisse.**
 
-Die Projektarbeit untersucht, in welchem Umfang semantische Barrierefreiheitsverletzungen allein anhand von HTML-Snippets mit klassischen ML-Verfahren erkennbar sind. Decision Tree und Random Forest werden anhand nachvollziehbarer Merkmale verglichen.
+Die Projektarbeit betrachtet ausgewählte syntaktische und semantische Barrierefreiheitsverletzungen in HTML. Im Mittelpunkt der vereinbarten [Projektziele](scope.md) stehen der Einfluss der verfügbaren Informationen (HTML-Snippets, DOM-Kontext und vollständige HTML-Dokumente), die Merkmalsrepräsentation und der mögliche Mehrwert klassischer ML-Verfahren gegenüber einer regelbasierten Referenz. Decision Tree und Random Forest bleiben zentrale Modelle; ein Vorteil von ML wird nicht vorausgesetzt.
 
-Die [Projektaufgabe](projektaufgabe.md) und das [Lehrposter](lehrposter.md) folgen den bereitgestellten HTWD-Vorlagen. Die Inhalte sind Arbeitsentwürfe, keine von der Hochschule bestätigten Festlegungen.
+Die [Projektaufgabe](projektaufgabe.md) und das [Lehrposter](lehrposter.md) folgen den bereitgestellten HTWD-Vorlagen. Die Inhalte sind Arbeitsentwürfe, keine von der Hochschule bestätigten Festlegungen. Die wissenschaftlichen Arbeitsentwürfe (einschließlich Forschungsfragen, Methodik und Lehrposter) werden durch den menschlichen Autor eigenständig an die aktualisierte Projektabgrenzung angepasst.
 
 Die Untersuchung erfolgt lokal, ohne LLMs, Embeddings oder externe KI-Dienste (API oder Agenten Nutzung). Siehe [Abgrenzung](scope.md) und [Methodik](methodology.md).
 

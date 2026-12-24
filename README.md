@@ -1,6 +1,8 @@
 # AccessGuru ML Research
 
-Wissenschaftliche Projektarbeit zum klassischen maschinellen Lernen für semantische Barrierefreiheitsverletzungen in HTML-Snippets. Vergleich von Decision Tree und Random Forest auf CPU. Keine LLMs, Embeddings oder externen KI-Dienste – auch nicht bei der Datenaufbereitung.
+Wissenschaftliche Projektarbeit zum klassischen maschinellen Lernen für ausgewählte syntaktische und semantische Barrierefreiheitsverletzungen in HTML. Einstieg mit lokal erkennbaren syntaktischen Verstößen; Vergleich unterschiedlicher Informationsgrundlagen (Snippet, DOM-Kontext, vollständiges HTML), Featuregruppen und klassischer ML-Modelle, insbesondere Decision Tree und Random Forest auf CPU. Der mögliche Mehrwert gegenüber einer regelbasierten Referenz wird ergebnisoffen betrachtet. Keine LLMs, Embeddings oder externen KI-Dienste – auch nicht bei der Datenaufbereitung.
+
+Die vereinbarten [Projektziele und Rahmenbedingungen](docs/scope.md) dokumentieren die erweiterte Ausrichtung. Die wissenschaftlichen Arbeitsentwürfe und Notebooks werden vom menschlichen Autor eigenständig daran angepasst.
 
 ## Einstieg
 
