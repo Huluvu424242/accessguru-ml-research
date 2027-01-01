@@ -93,7 +93,7 @@ def test_csv_export_separate_ids_and_explicit_limit(tmp_path):
 
 
 @pytest.mark.parametrize('kwargs', [
-    {'stage': 'raw/accessguru'}, {'name': ''}, {'name': '../escape'}])
+    {'stage': '0_raw/accessguru'}, {'name': ''}, {'name': '../escape'}])
 def test_invalid_destinations(tmp_path, kwargs):
     with pytest.raises(ValueError, match='^Invalid feature stage or name$'):
         write_npz(block(), **provenance(), **settings(tmp_path, **kwargs))

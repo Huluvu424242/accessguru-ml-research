@@ -34,7 +34,7 @@ Die Notebooks in numerischer Reihenfolge bearbeiten. Die ersten beiden Dateien s
 
 ## Daten
 
-Siehe [Datenkonzept](data/README.md) und [Datenbeschreibung](docs/datasets.md). Originaldaten erst nach Prüfung der Nutzungsrechte unter `data/raw/accessguru/` ablegen. Große Daten werden standardmäßig nicht mit Git versioniert. DVC oder Git LFS können später bewusst eingeführt werden.
+Siehe [Datenkonzept](data/README.md) und [Datenbeschreibung](docs/datasets.md). Originaldaten erst nach Prüfung der Nutzungsrechte unter `data/0_raw` ablegen. Große Daten werden standardmäßig nicht mit Git versioniert. DVC oder Git LFS können später bewusst eingeführt werden.
 
 ## GitHub
 

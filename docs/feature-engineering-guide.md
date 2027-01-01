@@ -32,7 +32,7 @@ Die Stichproben sind nicht automatisch unabhängige Bestände; Überschneidungen
 
 `data/baseline_two_dataset.csv` gehört zur separaten ACCESS-Baseline. Deren CSV-Kopf beginnt mit einem unbenannten Indexfeld, das unser strikter CSV-Reader ablehnt; zudem sind Lizenz und Schema gesondert zu prüfen. `prompts_support/` enthält Hilfsdateien des Ursprungsprojekts und ist keine zusätzliche Sammlung unabhängiger HTML-Beispiele.
 
-Die Bibliothek lädt keine URLs automatisch. Originaldateien nach Rechteprüfung unverändert unter `data/raw/accessguru/` ablegen. Es gibt noch keinen quellenspezifischen automatischen Import; die Feldzuordnung bleibt explizit.
+Die Bibliothek lädt keine URLs automatisch. Originaldateien nach Rechteprüfung unverändert unter `../data/0_raw` ablegen. Es gibt noch keinen quellenspezifischen automatischen Import; die Feldzuordnung bleibt explizit.
 
 ## 2. Import und Validierung
 

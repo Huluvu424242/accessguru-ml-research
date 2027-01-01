@@ -31,7 +31,7 @@ def test_roundtrip(tmp_path):
         'sha256': hashlib.sha256(table.read_bytes()).hexdigest()}
 
 
-@pytest.mark.parametrize('kwargs', [{'stage': 'raw/accessguru'}, {'name': ''},
+@pytest.mark.parametrize('kwargs', [{'stage': '0_raw/accessguru'}, {'name': ''},
     {'name': '../escape'}, {'name': '.'}, {'name': '..'}])
 def test_invalid_destination(tmp_path, kwargs):
     with pytest.raises(ValueError, match='^Invalid data stage or artifact name$'):
