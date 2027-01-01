@@ -36,7 +36,7 @@ from accessguru_ml.splitting.groups import grouped_split
 
 @pytest.mark.integration
 def test_technical_api_roundtrip_and_fit_isolation(tmp_path):
-    # Deliberately tiny synthetic records, not selected scientific samples or labels.
+    # Deliberately tiny 1_erzeugt records, not selected scientific samples or labels.
     raw = [{'key': '01', 'source': 'A', 'markup': '<p id="t">Ä</p><b aria-labelledby="t">X</b>'},
            {'key': '02', 'source': 'A', 'markup': '<p id="t">Ä</p><b aria-labelledby="t">X</b>'},
            {'key': '03', 'source': 'B', 'markup': '<i id="t">B</i><b aria-labelledby="t">Y</b>'},
@@ -54,7 +54,7 @@ def test_technical_api_roundtrip_and_fit_isolation(tmp_path):
     assert [row['duplicate'] for row in records] == [False, True, False, True]
     frame = pd.DataFrame(records)
     write_table(frame, root=tmp_path, stage='interim/normalized', name='fixture',
-                id_columns=('id', 'origin'), source_version='synthetic', source_checksums={},
+                id_columns=('id', 'origin'), source_version='1_erzeugt', source_checksums={},
                 parameters={'technical_test': True}, seed=9)
     restored, _ = read_table(root=tmp_path, stage='interim/normalized', name='fixture')
     assert_frame_equal(restored, frame)
@@ -106,10 +106,10 @@ def test_technical_api_roundtrip_and_fit_isolation(tmp_path):
         block = combine([FeatureMatrix(encoder.transform(features), ids, encoder.feature_names()),
                          FeatureMatrix(vectorizer.transform(tags), ids, names)])
         write_npz(block, root=tmp_path, stage=f'processed/{stage}', name='fixture',
-                  source_version='synthetic', source_checksums={},
+                  source_version='1_erzeugt', source_checksums={},
                   parameters={'technical_test': True}, seed=9)
         loaded, metadata = read_npz(root=tmp_path, stage=f'processed/{stage}', name='fixture')
-        assert metadata['source_version'] == 'synthetic' and metadata['seed'] == 9
+        assert metadata['source_version'] == '1_erzeugt' and metadata['seed'] == 9
         assert loaded.row_ids == ids
         assert loaded.feature_names == block.feature_names
         np.testing.assert_array_equal(loaded.matrix.toarray(), block.matrix.toarray())

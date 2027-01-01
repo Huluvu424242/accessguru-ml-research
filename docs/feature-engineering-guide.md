@@ -247,7 +247,7 @@ Beispiel für die Form eines generischen, fiktiven NPZ-Schreibaufrufs (`block`, 
 ~~~python
 write_npz(
     block, root=root, stage="processed/train", name="demo",
-    source_version="synthetic-demo",
+    source_version="1_erzeugt-demo",
     source_checksums=source_checksums,
     parameters={"technical_example": True}, seed=None,
 )

@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 STAGES = frozenset({'interim/filtered', 'interim/cleaned', 'interim/normalized', 'splits',
-                    'synthetic', 'processed/train', 'processed/test'})
+                    '1_erzeugt', 'processed/train', 'processed/test'})
 
 
 def _paths(root: Path, stage: str, name: str) -> tuple[Path, Path]:

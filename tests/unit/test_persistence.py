@@ -13,7 +13,7 @@ def settings(root, **kwargs):
 
 
 def write(root, **kwargs):
-    options = settings(root) | {'id_columns': ('id',), 'source_version': 'synthetic-v1',
+    options = settings(root) | {'id_columns': ('id',), 'source_version': '1_erzeugt-v1',
         'source_checksums': {'input': 'abcdef'}, 'parameters': {'test': 'Ä'}, 'seed': 17} | kwargs
     return write_table(pd.DataFrame({'id': ['01', '02'], 'value': [1, 2]}), **options)
 
@@ -24,7 +24,7 @@ def test_roundtrip(tmp_path):
     assert meta == tmp_path / 'interim/cleaned/case.json'
     frame, description = read_table(**settings(tmp_path))
     assert_frame_equal(frame, pd.DataFrame({'id': ['01', '02'], 'value': [1, 2]}))
-    assert description == {'source_version': 'synthetic-v1',
+    assert description == {'source_version': '1_erzeugt-v1',
         'source_checksums': {'input': 'abcdef'}, 'parameters': {'test': 'Ä'}, 'seed': 17,
         'id_columns': ['id'], 'columns': ['id', 'value'], 'rows': 2,
         'dtypes': [str(dtype) for dtype in frame.dtypes],

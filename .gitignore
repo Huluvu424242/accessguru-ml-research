@@ -17,9 +17,9 @@ build/
 /data/interim/**
 !/data/interim/**/
 !/data/interim/**/.gitkeep
-/data/synthetic/**
-!/data/synthetic/**/
-!/data/synthetic/**/.gitkeep
+/data/1_erzeugt/**
+!/data/1_erzeugt/**/
+!/data/1_erzeugt/**/.gitkeep
 /data/splits/**
 !/data/splits/**/
 !/data/splits/**/.gitkeep
