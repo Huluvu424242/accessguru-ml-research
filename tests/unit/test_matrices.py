@@ -47,7 +47,7 @@ def settings(root, **kwargs):
 
 
 def provenance(**kwargs):
-    return {'source_version': 'synthetic-v1', 'source_checksums': {'input': 'abc'},
+    return {'source_version': '1_erzeugt-v1', 'source_checksums': {'input': 'abc'},
             'parameters': {'unicode': 'Ä'}, 'seed': 17} | kwargs
 
 

@@ -8,7 +8,7 @@ from accessguru_ml.splitting.groups import assert_disjoint_groups
 
 @pytest.mark.integration
 def test_package_apis_with_synthetic_input():
-    assert_disjoint_groups(["synthetic-a"], ["synthetic-b"])
+    assert_disjoint_groups(["1_erzeugt-a"], ["1_erzeugt-b"])
     assert extract_structural_features("<button>OK</button>") == {
         "element_count": 1,
         "attribute_count": 0,
